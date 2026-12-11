@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { TotsNotification } from '@tots/notification-core';
 
 @Component({
-  selector: 'tots-notification-style-one',
-  templateUrl: './tots-notification-style-one.component.html',
-  styleUrls: ['./tots-notification-style-one.component.scss']
+    selector: 'tots-notification-style-one',
+    templateUrl: './tots-notification-style-one.component.html',
+    styleUrls: ['./tots-notification-style-one.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TotsNotificationStyleOneComponent implements OnInit {
   @Input() notification!: TotsNotification;

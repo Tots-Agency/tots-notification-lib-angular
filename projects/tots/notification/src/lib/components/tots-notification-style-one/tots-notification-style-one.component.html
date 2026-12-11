@@ -1,19 +1,31 @@
 <div class="notification" [ngClass]="{'notification-unread': notification.is_read == 0}" (click)="onClickNotification()">
-    <div *ngIf="notification.is_read == 0" class="notification__status" (click)="onClickRead(); $event.stopPropagation()"></div>
+  @if (notification.is_read == 0) {
+    <div class="notification__status" (click)="onClickRead(); $event.stopPropagation()"></div>
+  }
 
-    <!-- Image photo normal -->
-    <div *ngIf="notification.photo != undefined && notification.photo != '' && (notification.photoIsCircle == false||notification.photoIsCircle == undefined)" class="image" matTooltip="{{notification.photoTooltip}}">
-        <img [src]="notification.photo" alt="" />
+  <!-- Image photo normal -->
+  @if (notification.photo != undefined && notification.photo != '' && (notification.photoIsCircle == false||notification.photoIsCircle == undefined)) {
+    <div class="image" matTooltip="{{notification.photoTooltip}}">
+      <img [src]="notification.photo" alt="" />
     </div>
+  }
 
-    <!-- Image photo for users / circle mode -->
-    <div *ngIf="notification.photoIsCircle" class="user-element">
-        <img *ngIf="notification.photo != undefined && notification.photo != ''" [src]="notification.photo" alt="" onerror="this.style.display='none';" />
-        <span *ngIf="(notification.photo == undefined||notification.photo == '') && notification.photoAvatarLetters != '' && notification.photoAvatarLetters != undefined" [ngStyle]="{backgroundColor: backgroundColors[randomNumber]}">{{notification.photoAvatarLetters}}</span>
+  <!-- Image photo for users / circle mode -->
+  @if (notification.photoIsCircle) {
+    <div class="user-element">
+      @if (notification.photo != undefined && notification.photo != '') {
+        <img [src]="notification.photo" alt="" onerror="this.style.display='none';" />
+      }
+      @if ((notification.photo == undefined||notification.photo == '') && notification.photoAvatarLetters != '' && notification.photoAvatarLetters != undefined) {
+        <span [ngStyle]="{backgroundColor: backgroundColors[randomNumber]}">{{notification.photoAvatarLetters}}</span>
+      }
     </div>
+  }
 
-    <div class="texts">
-        <div class="notification__name">{{notification.title}} <small *ngIf="notification.created_at != ''" class="notification__time">- {{notification.created_at| date:'h:mm a'}}</small></div>
-        <div class="notification__message">{{notification.caption}}</div>
-    </div>
+  <div class="texts">
+    <div class="notification__name">{{notification.title}} @if (notification.created_at != '') {
+      <small class="notification__time">- {{notification.created_at| date:'h:mm a'}}</small>
+    }</div>
+    <div class="notification__message">{{notification.caption}}</div>
+  </div>
 </div>

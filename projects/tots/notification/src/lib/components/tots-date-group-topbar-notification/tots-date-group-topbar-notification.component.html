@@ -1,16 +1,23 @@
 <div class="tots-notifications">
-    <div class="tots-not-header-title">
-        <div class="mat-h2"><b>{{title}}</b></div>
-        <button mat-button color="primary" (click)="onClickReadAll()">Mark all as read </button>
-    </div>
+  <div class="tots-not-header-title">
+    <div class="mat-h2"><b>{{title}}</b></div>
+    <button mat-button color="primary" (click)="onClickReadAll()">Mark all as read </button>
+  </div>
 
-    <div *ngIf="!isLoading" class="container-notifications">
-        <div class="section-day" *ngFor="let day of data">
-            <div class="mat-h3"> {{ day.date | date }} </div>
-
-            <tots-notification-style-one *ngFor="let not of day.items" [notification]="not" (clickNot)="onClickNotification($event)" (readNot)="onClickRead($event)"></tots-notification-style-one>
+  @if (!isLoading) {
+    <div class="container-notifications">
+      @for (day of data; track day) {
+        <div class="section-day">
+          <div class="mat-h3"> {{ day.date | date }} </div>
+          @for (not of day.items; track not) {
+            <tots-notification-style-one [notification]="not" (clickNot)="onClickNotification($event)" (readNot)="onClickRead($event)"></tots-notification-style-one>
+          }
         </div>
+      }
     </div>
+  }
 
-    <tots-loading-factory *ngIf="isLoading" [type]="typeLoading" [color]="colorLoading" [isFullPage]="true"></tots-loading-factory>
+  @if (isLoading) {
+    <tots-loading-factory [type]="typeLoading" [color]="colorLoading" [isFullPage]="true"></tots-loading-factory>
+  }
 </div>

@@ -1,10 +1,12 @@
-import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, OnInit, Output, SimpleChanges, ChangeDetectionStrategy } from '@angular/core';
 import { TotsNotification } from '@tots/notification-core';
 
 @Component({
-  selector: 'tots-date-group-topbar-notification',
-  templateUrl: './tots-date-group-topbar-notification.component.html',
-  styleUrls: ['./tots-date-group-topbar-notification.component.scss']
+    selector: 'tots-date-group-topbar-notification',
+    templateUrl: './tots-date-group-topbar-notification.component.html',
+    styleUrls: ['./tots-date-group-topbar-notification.component.scss'],
+    changeDetection: ChangeDetectionStrategy.Eager,
+    standalone: false
 })
 export class TotsDateGroupTopbarNotificationComponent implements OnInit, OnChanges {
 
